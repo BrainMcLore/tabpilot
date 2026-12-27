@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141415" />
+    <title>TabPilot</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/locales.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body class="phone">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 32" width="40" height="32" fill="currentColor" aria-hidden="true">
+          <path
+            d="M1 3h5v26H1zm9 0h5v26h-5zm9 2c0-2 2-3 4-2l17 11c1.6 1 1.6 3 0 4L23 29c-2 1-4 0-4-2z"
+          /></svg
+        >TabPilot
+      </div>
+      <label class="locale">
+        <i data-icon="globe"></i>
+        <span id="langCode">EN</span>
+        <select id="language" data-aria-label="language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </label>
+      <button id="leave" class="plain" data-title="leave" title="Disconnect" hidden>
+        <span id="connected"></span><i data-icon="log-out"></i>
+      </button>
+    </header>
+    <main id="login" hidden>
+      <h1 data-i18n="login">Pair with your PC</h1>
+      <p data-i18n="pinHint">Enter the six digits shown on your PC</p>
+      <form id="pair">
+        <input
+          id="pin"
+          data-aria-label="code"
+          aria-label="Pairing code"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          autocomplete="one-time-code"
+          placeholder="000000"
+          required
+        />
+        <button class="primary" data-i18n="connect">Connect</button>
+      </form>
+    </main>
+    <main id="remote" hidden>
+      <section class="send">
+        <label for="url" data-i18n="sendLink">Open on your PC</label>
+        <form id="open">
+          <i data-icon="link"></i>
+          <input
+            id="url"
+            required
+            inputmode="url"
+            maxlength="8192"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            data-placeholder="pasteLink"
+            placeholder="Paste a link"
+            enterkeyhint="go"
+          />
+          <button class="primary" data-i18n="open">Open</button>
+        </form>
+      </section>
+      <section class="deck">
+        <div class="titlebar">
+          <div class="now">
+            <small id="host" data-i18n="pcTab">PC tab</small>
+            <h2 id="title" data-i18n="idle">Waiting for a link</h2>
+          </div>
+          <button
+            class="quiet square"
+            id="tabsBtn"
+            data-aria-label="tabs"
+            aria-label="Tabs"
+            data-title="tabs"
+            title="Tabs"
+          >
+            <i data-icon="panels-top-left"></i>
+          </button>
+        </div>
+        <div id="tabs" hidden></div>
+        <div class="timebar">
+          <div id="ticks" aria-hidden="true"></div>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            value="0"
+            id="position"
+            data-aria-label="position"
+            aria-label="Playback position"
+            disabled
+          />
+          <div class="times"><span id="time">0:00</span><span id="duration">0:00</span></div>
+        </div>
+        <div class="transport">
+          <button
+            class="plain"
+            data-cmd="seek"
+            data-value="-10"
+            data-aria-label="rewind"
+            aria-label="Back 10 seconds"
+          >
+            <i data-icon="rotate-ccw"></i>10
+          </button>
+          <button id="play" data-cmd="toggle" data-aria-label="play" aria-label="Play">
+            <i data-icon="play"></i>
+          </button>
+          <button
+            class="plain"
+            data-cmd="seek"
+            data-value="10"
+            data-aria-label="forward10"
+            aria-label="Forward 10 seconds"
+          >
+            10<i data-icon="rotate-cw"></i>
+          </button>
+        </div>
+        <div class="volume">
+          <button class="plain square" id="mute" data-cmd="mute" data-aria-label="mute" aria-label="Mute">
+            <i data-icon="volume-2"></i>
+          </button>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+            data-aria-label="volume"
+            aria-label="Volume"
+            id="volume"
+          />
+          <output id="vol">100%</output>
+        </div>
+        <div class="tools">
+          <select id="speed" data-aria-label="speed" aria-label="Playback speed">
+            <option>0.5×</option>
+            <option>0.75×</option>
+            <option selected>1×</option>
+            <option>1.25×</option>
+            <option>1.5×</option>
+            <option>1.75×</option>
+            <option>2×</option>
+          </select>
+          <button data-cmd="skip" id="skip">
+            <span data-i18n="skip">Skip ad</span><i data-icon="skip-forward"></i>
+          </button>
+          <button data-cmd="fullscreen" id="full" data-aria-label="full" aria-label="Full screen">
+            <i data-icon="maximize"></i>
+          </button>
+        </div>
+      </section>
+      <section class="webview">
+        <button class="plain" id="view" aria-expanded="false">
+          <i data-icon="monitor"></i><span data-i18n="preview">Tab preview</span
+          ><i id="arrow" data-icon="chevron-down"></i>
+        </button>
+        <div id="preview" hidden>
+          <p data-i18n="tap">Tap the preview to click on your PC</p>
+          <img id="screen" data-alt="screen" alt="Tab screenshot" hidden />
+          <div class="navigation">
+            <button data-cmd="back" data-aria-label="back" aria-label="Back">
+              <i data-icon="arrow-left"></i>
+            </button>
+            <button data-cmd="forward" data-aria-label="forward" aria-label="Forward">
+              <i data-icon="arrow-right"></i>
+            </button>
+            <button data-cmd="reload" data-aria-label="reload" aria-label="Reload">
+              <i data-icon="refresh-cw"></i>
+            </button>
+            <button data-cmd="scroll" data-value="-540" data-aria-label="up" aria-label="Scroll up">
+              <i data-icon="chevron-up"></i>
+            </button>
+            <button data-cmd="scroll" data-value="540" data-aria-label="down" aria-label="Scroll down">
+              <i data-icon="chevron-down"></i>
+            </button>
+            <button data-cmd="escape">Esc</button>
+          </div>
+          <form id="type">
+            <input
+              id="text"
+              data-aria-label="input"
+              aria-label="Text for the PC"
+              data-placeholder="typeHint"
+              placeholder="Text for the selected field"
+              maxlength="1000"
+              required
+            />
+            <button data-aria-label="type" aria-label="Insert text"><i data-icon="send"></i></button>
+            <button type="button" data-cmd="enter" aria-label="Enter">
+              <i data-icon="corner-down-left"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

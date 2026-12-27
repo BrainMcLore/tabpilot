@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141415" />
+    <title>TabPilot</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/locales.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body class="pc">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 32" width="40" height="32" fill="currentColor" aria-hidden="true">
+          <path
+            d="M1 3h5v26H1zm9 0h5v26h-5zm9 2c0-2 2-3 4-2l17 11c1.6 1 1.6 3 0 4L23 29c-2 1-4 0-4-2z"
+          /></svg
+        >TabPilot
+      </div>
+      <label class="locale">
+        <i data-icon="globe"></i>
+        <span id="langCode">EN</span>
+        <select id="language" data-aria-label="language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </label>
+      <button id="stop" class="quiet"><i data-icon="power"></i><span data-i18n="stop">Stop</span></button>
+    </header>
+    <main id="desktop" hidden>
+      <section class="intro">
+        <div id="connection">
+          <i data-icon="wifi"></i><span data-i18n="waiting">Waiting for a phone</span>
+        </div>
+        <h1 data-i18n="pairTitle">Connect your phone</h1>
+        <p data-i18n="pairHelp">
+          Scan the QR code with your phone’s camera. Keep both devices on the same Wi-Fi network.
+        </p>
+        <div class="browser">
+          <label for="browser" data-i18n="browserLabel">Open links in</label>
+          <div class="picker">
+            <i data-icon="globe"></i>
+            <select id="browser" data-aria-label="browserName" aria-label="PC browser">
+              <option>Brave</option>
+              <option>Chrome</option>
+            </select>
+            <i data-icon="chevron-down"></i>
+          </div>
+          <small data-i18n="profile">TabPilot uses a separate browser profile</small>
+        </div>
+      </section>
+      <section class="pairing">
+        <div class="scan"><img id="qr" data-alt="qr" alt="Scan to connect your phone" /></div>
+        <div class="details">
+          <div>
+            <small data-i18n="address">Manual pairing address</small>
+            <button class="plain" id="address" data-title="copy" title="Copy address">
+              <span></span><i data-icon="copy"></i>
+            </button>
+          </div>
+          <div><small data-i18n="code">Pairing code</small><strong id="code"></strong></div>
+        </div>
+      </section>
+    </main>
+    <p class="notice" id="notice" data-i18n="connecting">Connecting to the server…</p>
+    <footer>
+      <a id="localRemote" target="_blank" rel="noopener"
+        ><span data-i18n="localRemote">Open remote on this PC</span><i data-icon="arrow-up-right"></i
+      ></a>
+      <button class="plain" id="reset">
+        <i data-icon="refresh-cw"></i><span data-i18n="reset">Change code and disconnect remotes</span>
+      </button>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
