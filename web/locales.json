@@ -95,7 +95,13 @@
     "restartPrompt": "Restart TabPilot? The viewing window will close and you’ll need to pair your phone again.",
     "restarting": "Restarting TabPilot. Pair your phone in the new tab.",
     "updateFailed": "Couldn’t update TabPilot. You can keep watching.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "quality": "Quality",
+    "audio": "Audio track",
+    "dismiss": "Close",
+    "noQuality": "No quality options found. Try opening the player settings in the tab preview.",
+    "noAudio": "No audio tracks found. Look for an audio menu in the player or on the page.",
+    "tracksChanged": "The options changed. Open the list again."
   },
   "uk": {
     "language": "Мова",
@@ -193,7 +199,13 @@
     "restartPrompt": "Перезапустити TabPilot? Вікно перегляду закриється. Телефон потрібно буде підключити знову.",
     "restarting": "TabPilot перезапускається. Підключіть телефон у новій вкладці.",
     "updateFailed": "Не вдалося оновити TabPilot. Можете продовжувати перегляд.",
-    "retry": "Повторити"
+    "retry": "Повторити",
+    "quality": "Якість",
+    "audio": "Озвучення",
+    "dismiss": "Закрити",
+    "noQuality": "Варіантів якості не знайдено. Відкрийте налаштування програвача на знімку вкладки.",
+    "noAudio": "Звукових доріжок не знайдено. Перевірте меню озвучення в програвачі або на сторінці.",
+    "tracksChanged": "Варіанти змінилися. Відкрийте список ще раз."
   },
   "pt-PT": {
     "language": "Idioma",
@@ -291,7 +303,13 @@
     "restartPrompt": "Reiniciar o TabPilot? A janela de reprodução será fechada e terá de voltar a ligar o telemóvel.",
     "restarting": "O TabPilot está a reiniciar. Ligue o telemóvel no novo separador.",
     "updateFailed": "Não foi possível atualizar o TabPilot. Pode continuar a ver o vídeo.",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "quality": "Qualidade",
+    "audio": "Áudio",
+    "dismiss": "Fechar",
+    "noQuality": "Não foram encontradas opções de qualidade. Abra as definições do leitor na imagem do separador.",
+    "noAudio": "Não foram encontradas faixas de áudio. Procure o menu de áudio no leitor ou na página.",
+    "tracksChanged": "As opções mudaram. Abra a lista novamente."
   },
   "ru": {
     "language": "Язык",
@@ -389,6 +407,12 @@
     "restartPrompt": "Перезапустить TabPilot? Окно просмотра закроется, и телефон нужно будет подключить заново.",
     "restarting": "TabPilot перезапускается. Подключите телефон в новой вкладке.",
     "updateFailed": "Не удалось обновить TabPilot. Можно продолжать просмотр.",
-    "retry": "Повторить"
+    "retry": "Повторить",
+    "quality": "Качество",
+    "audio": "Озвучка",
+    "dismiss": "Закрыть",
+    "noQuality": "Варианты качества не найдены. Попробуйте открыть настройки плеера на снимке вкладки.",
+    "noAudio": "Звуковые дорожки не найдены. Проверьте меню озвучки в плеере или на странице.",
+    "tracksChanged": "Варианты изменились. Откройте список заново."
   }
 }

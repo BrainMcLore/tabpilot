@@ -11,29 +11,61 @@ use std::{
 };
 use url::Url;
 
+#[derive(Debug, Deserialize, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum TrackKind {
+    Quality,
+    Audio,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(tag = "action", rename_all = "camelCase")]
 pub enum Command {
-    Open { url: String },
+    Open {
+        url: String,
+    },
     State,
     Toggle,
     Mute,
     Fullscreen,
+    Tracks {
+        id: String,
+        kind: TrackKind,
+        key: Option<String>,
+    },
     Skip,
-    Seek { value: f64 },
-    Position { value: f64 },
-    Volume { value: f64 },
-    Speed { value: f64 },
+    Seek {
+        value: f64,
+    },
+    Position {
+        value: f64,
+    },
+    Volume {
+        value: f64,
+    },
+    Speed {
+        value: f64,
+    },
     Screen,
-    Click { id: String, x: f64, y: f64 },
-    Scroll { value: f64 },
+    Click {
+        id: String,
+        x: f64,
+        y: f64,
+    },
+    Scroll {
+        value: f64,
+    },
     Back,
     Forward,
     Reload,
-    Type { text: String },
+    Type {
+        text: String,
+    },
     Enter,
     Escape,
-    Tab { id: String },
+    Tab {
+        id: String,
+    },
     CloseTab,
 }
 
@@ -295,6 +327,10 @@ impl Browser {
             Mute => return c.media(s, "mute", 0.),
             Skip => return c.media(s, "skip", 0.),
             Fullscreen => return c.media(s, "fullscreen", 0.),
+            Tracks { id, kind, key } => {
+                ensure!(id == self.target, "changed");
+                return c.media(s, "tracks", json!({"kind":kind,"key":key}));
+            }
             Volume { value } => return c.media(s, "volume", value.clamp(0., 1.)),
             Seek { value } => return c.media(s, "seek", value.clamp(-600., 600.)),
             Position { value } => return c.media(s, "position", value.max(0.)),

@@ -22,10 +22,10 @@ const server = createServer((req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8')
   if (req.url === '/frame')
     return res.end(
-      '<video controls width="480" src="/movie.webm"></video><button onclick="this.remove()">Skip ad</button><button onclick="this.remove()">Пропустити рекламу</button><button onclick="this.remove()">Ignorar anúncio</button><button onclick="this.remove()">Пропустить рекламу</button>',
+      '<select aria-label="Quality" onchange="document.querySelector(\x27video\x27).volume=0.6"><option>Auto</option><option>720p</option><option>1080p</option></select><video controls width="480" src="/movie.webm"></video><button onclick="this.remove()">Skip ad</button><button onclick="this.remove()">Пропустити рекламу</button><button onclick="this.remove()">Ignorar anúncio</button><button onclick="this.remove()">Пропустить рекламу</button>',
     )
   res.end(
-    '<title>Evening screening</title><body style="margin:0"><button style="width:100%;height:100px" onclick="document.title=123">Click</button><iframe allowfullscreen width="800" height="420" src="http://localhost:' +
+    '<title>Evening screening</title><body style="margin:0"><button style="width:100%;height:100px" onclick="document.title=123">Click</button><div><button data-voice="en" aria-pressed="true">Original</button><button data-voice="uk" onclick="document.title=this.textContent">Українська</button></div><iframe allowfullscreen width="800" height="420" src="http://localhost:' +
       server.address().port +
       '/frame"></iframe>',
   )
@@ -76,6 +76,29 @@ try {
     }
     console.log(state)
     assert.ok(state.media.duration > 110)
+    const tracks = (kind, key) => run('tracks', { id: state.active, kind, key })
+    const quality = (await tracks('quality')).items
+    assert.deepEqual(
+      quality.map((o) => o.label),
+      ['Auto', '720p', '1080p'],
+    )
+    assert.ok(quality[0].selected)
+    await tracks('quality', quality[2].key)
+    assert.ok((await tracks('quality')).items[2].selected)
+    assert.equal((await run('state')).media.volume, 0.6)
+    const audio = (await tracks('audio')).items
+    assert.deepEqual(
+      audio.map((o) => o.label),
+      ['Original', 'Українська'],
+    )
+    await tracks('audio', audio[1].key)
+    assert.equal((await run('state')).tabs[0].title, 'Українська')
+    const stale = await post(
+      'control',
+      { action: 'tracks', id: state.active, kind: 'audio', key: 'stale' },
+      key,
+    )
+    assert.equal(stale.data.error, 'tracksChanged')
     assert.equal(state.media.skip, true)
     for (let i = 0; i < 4; i++) {
       assert.equal((await run('state')).media.skip, true)
@@ -102,6 +125,8 @@ try {
     await wait(400)
     assert.ok((await run('state')).media.full)
     await run('fullscreen')
+    await wait(300)
+    assert.equal((await run('state')).media.full, false)
   }
   await admin('reset')
   await post('control', { action: 'state' }, key, 401)

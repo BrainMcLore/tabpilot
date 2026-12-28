@@ -1,4 +1,4 @@
-async function media(action, value) {
+async function media(action, value, tracks) {
   const roots = [document]
   // Open shadow roots are common on web-component based players.
   for (const root of roots) {
@@ -42,7 +42,7 @@ async function media(action, value) {
     skip.click()
     return { clicked: true }
   }
-  const result = { skip: !!skip }
+  const result = { skip: !!skip, main: window === window.top, full: !!document.fullscreenElement }
   let video
   for (const el of all('video,audio')) {
     const rect = el.getBoundingClientRect()
@@ -55,6 +55,11 @@ async function media(action, value) {
       video = el
       result.score = score
     }
+  }
+  if (action === 'tracks') return tracks(video, all, visible, value)
+  if (action === 'exitFull') {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    return {}
   }
   if (!video) return result
   const v = video
@@ -82,8 +87,10 @@ async function media(action, value) {
         break
       case 'fullscreen':
         if (document.fullscreenElement) await attempt(document.exitFullscreen())
-        else if (document.fullscreenEnabled) await attempt(v.requestFullscreen())
-        else return { error: 'noFull' }
+        else if (document.fullscreenEnabled && v instanceof HTMLVideoElement) {
+          const player = v.closest('.html5-video-player, .jwplayer, .video-js, .plyr, .vjs-player') || v
+          await attempt(player.requestFullscreen())
+        } else return { error: 'noFull' }
         break
     }
   } catch {

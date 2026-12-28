@@ -95,12 +95,17 @@ impl Cdp {
             .map(String::from)
             .ok_or_else(|| anyhow!("closed"))
     }
-    fn eval(&mut self, session: &str, id: i64, action: &str, value: f64) -> Result<Value> {
+    fn eval(&mut self, session: &str, id: i64, action: &str, value: &Value) -> Result<Value> {
         let expr = format!(
-            "({})({}, {})",
+            "({})({}, {}, {})",
             include_str!("../web/media.js"),
             json!(action),
-            json!(value)
+            value,
+            if action == "tracks" {
+                include_str!("../web/tracks.js")
+            } else {
+                "null"
+            }
         );
         let res = self.call(
             session,
@@ -111,7 +116,8 @@ impl Cdp {
         ensure!(res["result"]["value"].is_object(), "playerLoading");
         Ok(res["result"]["value"].clone())
     }
-    pub fn media(&mut self, session: &str, action: &str, value: f64) -> Result<Value> {
+    pub fn media(&mut self, session: &str, action: &str, value: impl Into<Value>) -> Result<Value> {
+        let value = value.into();
         self.frames.push(session.into());
         let mut i = 0;
         while i < self.frames.len().min(24) {
@@ -128,16 +134,20 @@ impl Cdp {
             let _ = self.call(&sid, "Runtime.enable", json!({}));
         }
         let mut best = None;
+        let mut main = None;
         let mut top = -1.;
         let mut skip = false;
         for (s, id) in self.contexts.clone().into_iter().take(48) {
-            let Ok(state) = self.eval(&s, id, "state", 0.) else {
+            let Ok(state) = self.eval(&s, id, "state", &Value::Null) else {
                 continue;
             };
+            if state["main"] == true {
+                main = Some((s.clone(), id, state["full"] == true));
+            }
             if state["skip"] == true {
                 skip = true;
                 if action == "skip" {
-                    return self.eval(&s, id, action, value);
+                    return self.eval(&s, id, action, &value);
                 }
             }
             let score = state["score"].as_f64().unwrap_or(-1.);
@@ -149,15 +159,47 @@ impl Cdp {
         if action == "skip" {
             bail!("noSkip")
         }
+        // Film sites often put the dubbing selector outside a cross-origin
+        // player. Consult both documents, never unrelated advertising frames.
+        if action == "tracks" {
+            let mut scopes = vec![];
+            if let Some((s, id, _)) = &best {
+                scopes.push((s, *id));
+            }
+            if let Some((s, id, _)) = &main
+                && !scopes.iter().any(|(other, n)| *other == s && *n == *id)
+            {
+                scopes.push((s, *id));
+            }
+            let mut options = vec![];
+            for (s, id) in scopes {
+                let found = self.eval(s, id, action, &value)?;
+                if found["changed"] == true || found["error"].is_string() {
+                    return Ok(found);
+                }
+                if let Some(list) = found["items"].as_array() {
+                    options.extend(list.iter().take(64).cloned());
+                }
+            }
+            ensure!(value["key"].is_null(), "tracksChanged");
+            return Ok(json!({"items":options}));
+        }
+        let full = main.as_ref().is_some_and(|(_, _, f)| *f);
+        if action == "fullscreen"
+            && let Some((s, id, true)) = &main
+        {
+            return self.eval(s, *id, "exitFull", &Value::Null);
+        }
         if let Some((s, id, mut state)) = best {
             if action != "state" {
-                state = self.eval(&s, id, action, value)?
+                state = self.eval(&s, id, action, &value)?
             }
+            state["full"] = (full || state["full"] == true).into();
             state["skip"] = skip.into();
             return Ok(state);
         }
         if action == "state" {
-            return Ok(json!({"skip":skip}));
+            return Ok(json!({"skip":skip,"full":full}));
         }
         bail!("noPlayer")
     }

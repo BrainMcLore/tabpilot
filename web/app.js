@@ -159,6 +159,7 @@ function logout() {
   $('login').hidden = false
   $('screen').hidden = true
   $('screen').removeAttribute('src')
+  $('choices').close()
   $('pin').value = ''
 }
 function time(t) {
@@ -199,6 +200,7 @@ function remote() {
   function render(d) {
     lastState = d
     if (active !== d.active) {
+      $('choices').close()
       active = d.active
       $('screen').hidden = true
       $('tabs').hidden = true
@@ -234,6 +236,7 @@ function remote() {
     icon($('play'), playing ? 'pause' : 'play')
     $('play').ariaLabel = playing ? tr('pause') : tr('play')
     $('full').ariaLabel = tr(m.full ? 'exitFull' : 'full')
+    $('fullLabel').textContent = tr(m.full ? 'exitFull' : 'full')
     $('mute').ariaLabel = tr(m.muted ? 'unmute' : 'mute')
     icon($('full'), m.full ? 'minimize' : 'maximize')
     icon($('mute'), m.muted || m.volume === 0 ? 'volume-x' : 'volume-2')
@@ -340,6 +343,54 @@ function remote() {
   $('tabsBtn').onclick = () => {
     $('tabs').hidden = !$('tabs').hidden
   }
+  const choices = $('choices')
+  let requestNo = 0
+  choices.onclose = () => {
+    requestNo++
+  }
+  $('dismiss').onclick = () => choices.close()
+  $('showPreview').onclick = () => {
+    choices.close()
+    if ($('preview').hidden) $('view').click()
+    $('view').scrollIntoView({ block: 'start' })
+  }
+  async function choose(kind) {
+    if (!active) return toast(tr('openFirst'))
+    const request = ++requestNo
+    const id = active
+    $('choicesTitle').textContent = tr(kind)
+    const list = $('options')
+    list.textContent = tr('loading')
+    choices.showModal()
+    try {
+      const { items } = await run('tracks', { id, kind })
+      if (request !== requestNo || !choices.open) return
+      list.replaceChildren()
+      if (!items?.length) {
+        list.textContent = tr(kind === 'quality' ? 'noQuality' : 'noAudio')
+        return
+      }
+      for (const item of items) {
+        const button = document.createElement('button')
+        button.textContent = item.label
+        button.setAttribute('aria-pressed', String(item.selected))
+        if (item.selected) {
+          const mark = document.createElement('i')
+          icon(mark, 'check')
+          button.append(mark)
+        }
+        button.onclick = async () => {
+          choices.close()
+          await send('tracks', { id, kind, key: item.key })
+        }
+        list.append(button)
+      }
+    } catch (e) {
+      if (request === requestNo) list.textContent = message(e)
+    }
+  }
+  $('quality').onclick = () => choose('quality')
+  $('audio').onclick = () => choose('audio')
   $('view').onclick = () => {
     if (!active) {
       toast(tr('openPreview'))

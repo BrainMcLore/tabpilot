@@ -18,7 +18,9 @@ Para mudar de idioma, toque no globo no topo da página. O idioma inicial é o i
 
 ## Durante a reprodução
 
-- Avance ou recue 10 segundos ou toque na linha de tempo. Ajuste o volume, a velocidade e o modo de ecrã inteiro.
+- Avance ou recue 10 segundos ou toque na linha de tempo. Ajuste o volume e a velocidade.
+- **Ecrã inteiro** expande o vídeo no PC. Volte a tocar para sair do modo de ecrã inteiro.
+- **Qualidade** e **Áudio** mostram as opções disponíveis no leitor ou na página. Uma marca indica a opção atual quando o site a disponibiliza. Se faltar uma opção, use **Pré-visualizar separador** para abrir o menu do site.
 - **Ignorar anúncio** fica realçado quando o site disponibiliza o botão. O TabPilot só clica quando o utilizador pede.
 - Em **Pré-visualizar separador**, toque na imagem para clicar na página, desloque a página ou escreva no campo selecionado. Use o botão dos separadores para mudar de separador ou fechá-lo.
 

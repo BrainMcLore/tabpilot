@@ -18,7 +18,9 @@ Use the globe in the header to change languages. English is the default. Each de
 
 ## While watching
 
-- Jump 10 seconds, tap the timeline, change volume or speed, and switch to full screen.
+- Jump 10 seconds, tap the timeline, and adjust volume or speed.
+- **Full screen** expands the player on the PC. Tap again to leave full screen.
+- **Quality** and **Audio track** list options exposed by the video player or page. A check mark shows the current setting when the site reports it. If an option is missing, use **Tab preview** to open the site’s own menu.
 - **Skip ad** lights up when TabPilot finds an available skip button. It only clicks on request. The site controls when ads can be skipped.
 - Open **Tab preview** to click on the page, scroll or type into a selected field. Use the tabs button to switch or close tabs.
 
@@ -40,7 +42,7 @@ Anyone with the code or QR link can view and control tabs in the separate TabPil
 
 - Windows may warn about the unsigned executable. If the phone cannot connect, check Windows Firewall and make sure both devices are on the same subnet. Guest Wi-Fi often isolates devices.
 - The remote looks for HTML5 players, including players in embedded frames. If a site requires a first click, tap the video in the preview. Protected media, live streams and custom players may restrict capture, seeking or full screen.
-- Tested with Brave and Chrome for Testing on Windows using a local video page and an emulated phone viewport. Physical phones and individual streaming sites have not been verified.
+- Tested with Brave and Chrome for Testing on Windows using a local video page, a two-resolution HLS stream with two audio tracks, and an emulated phone viewport. Physical phones and individual streaming sites have not been verified.
 
 ## Build and test
 

@@ -150,11 +150,18 @@
             <option>1.75×</option>
             <option>2×</option>
           </select>
-          <button data-cmd="skip" id="skip">
-            <span data-i18n="skip">Skip ad</span><i data-icon="skip-forward"></i>
-          </button>
           <button data-cmd="fullscreen" id="full" data-aria-label="full" aria-label="Full screen">
             <i data-icon="maximize"></i>
+            <span id="fullLabel" data-i18n="full">Full screen</span>
+          </button>
+          <button id="quality" aria-haspopup="dialog">
+            <span data-i18n="quality">Quality</span><i data-icon="chevron-down"></i>
+          </button>
+          <button id="audio" aria-haspopup="dialog">
+            <span data-i18n="audio">Audio track</span><i data-icon="chevron-down"></i>
+          </button>
+          <button data-cmd="skip" id="skip">
+            <span data-i18n="skip">Skip ad</span><i data-icon="skip-forward"></i>
           </button>
         </div>
       </section>
@@ -202,6 +209,18 @@
         </div>
       </section>
     </main>
+    <dialog id="choices" aria-labelledby="choicesTitle">
+      <div class="titlebar">
+        <h2 id="choicesTitle"></h2>
+        <button id="dismiss" class="plain square" data-aria-label="dismiss" aria-label="Close">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="options" aria-live="polite"></div>
+      <button id="showPreview" class="plain">
+        <i data-icon="monitor"></i><span data-i18n="preview">Tab preview</span>
+      </button>
+    </dialog>
     <div id="toast" role="status" hidden></div>
   </body>
 </html>
