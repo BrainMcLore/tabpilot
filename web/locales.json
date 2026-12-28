@@ -99,9 +99,11 @@
     "quality": "Quality",
     "audio": "Audio track",
     "dismiss": "Close",
-    "noQuality": "No quality options found. Try opening the player settings in the tab preview.",
+    "noQuality": "Open the gear menu in Tab preview. Tap Quality below the preview to scan again, or choose a resolution on the image.",
     "noAudio": "No audio tracks found. Look for an audio menu in the player or on the page.",
-    "tracksChanged": "The options changed. Open the list again."
+    "tracksChanged": "The options changed. Open the list again.",
+    "zoom": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "uk": {
     "language": "Мова",
@@ -203,9 +205,11 @@
     "quality": "Якість",
     "audio": "Озвучення",
     "dismiss": "Закрити",
-    "noQuality": "Варіантів якості не знайдено. Відкрийте налаштування програвача на знімку вкладки.",
+    "noQuality": "Відкрийте меню шестерні на знімку вкладки. Натисніть «Якість» під знімком для повторного пошуку або виберіть роздільну здатність на зображенні.",
     "noAudio": "Звукових доріжок не знайдено. Перевірте меню озвучення в програвачі або на сторінці.",
-    "tracksChanged": "Варіанти змінилися. Відкрийте список ще раз."
+    "tracksChanged": "Варіанти змінилися. Відкрийте список ще раз.",
+    "zoom": "Збільшити",
+    "zoomOut": "Зменшити"
   },
   "pt-PT": {
     "language": "Idioma",
@@ -307,9 +311,11 @@
     "quality": "Qualidade",
     "audio": "Áudio",
     "dismiss": "Fechar",
-    "noQuality": "Não foram encontradas opções de qualidade. Abra as definições do leitor na imagem do separador.",
+    "noQuality": "Abra as definições na pré-visualização. Toque em «Qualidade» por baixo da imagem para procurar de novo ou escolha a resolução na imagem.",
     "noAudio": "Não foram encontradas faixas de áudio. Procure o menu de áudio no leitor ou na página.",
-    "tracksChanged": "As opções mudaram. Abra a lista novamente."
+    "tracksChanged": "As opções mudaram. Abra a lista novamente.",
+    "zoom": "Ampliar",
+    "zoomOut": "Reduzir"
   },
   "ru": {
     "language": "Язык",
@@ -411,8 +417,10 @@
     "quality": "Качество",
     "audio": "Озвучка",
     "dismiss": "Закрыть",
-    "noQuality": "Варианты качества не найдены. Попробуйте открыть настройки плеера на снимке вкладки.",
+    "noQuality": "Откройте шестерёнку на снимке вкладки. Нажмите «Качество» под снимком для повторного поиска или выберите разрешение прямо на изображении.",
     "noAudio": "Звуковые дорожки не найдены. Проверьте меню озвучки в плеере или на странице.",
-    "tracksChanged": "Варианты изменились. Откройте список заново."
+    "tracksChanged": "Варианты изменились. Откройте список заново.",
+    "zoom": "Увеличить",
+    "zoomOut": "Уменьшить"
   }
 }

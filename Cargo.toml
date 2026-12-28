@@ -1,6 +1,6 @@
 [package]
 name = "tabpilot"
-version = "1.2.0"
+version = "1.2.1"
 description = "Control Brave and Chrome on your Windows PC from a phone over Wi-Fi"
 repository = "https://github.com/BrainMcLore/tabpilot"
 publish = false

@@ -20,6 +20,13 @@ const server = createServer((req, res) => {
     return res.end(movie.subarray(start))
   }
   res.setHeader('content-type', 'text/html; charset=utf-8')
+  if (req.url.startsWith('/menu?')) return res.end(readFileSync('tests/quality.html'))
+  if (req.url === '/shell')
+    return res.end(
+      '<iframe src="http://localhost:' +
+        server.address().port +
+        '/menu?shell"></iframe><script>window.onmessage=e=>document.title=e.data</script>',
+    )
   if (req.url === '/frame')
     return res.end(
       '<select aria-label="Quality" onchange="document.querySelector(\x27video\x27).volume=0.6"><option>Auto</option><option>720p</option><option>1080p</option></select><video controls width="480" src="/movie.webm"></video><button onclick="this.remove()">Skip ad</button><button onclick="this.remove()">Пропустити рекламу</button><button onclick="this.remove()">Ignorar anúncio</button><button onclick="this.remove()">Пропустить рекламу</button>',
@@ -127,6 +134,39 @@ try {
     await run('fullscreen')
     await wait(300)
     assert.equal((await run('state')).media.full, false)
+    for (const mode of ['nested', 'opened', 'shadow', 'direct', 'shell', 'hover', 'dub']) {
+      const path = mode === 'shell' ? '/shell' : '/menu?' + mode
+      await run('open', { url: 'http://127.0.0.1:' + server.address().port + path })
+      await wait(350)
+      if (mode === 'dub') {
+        assert.equal((await tracks('quality')).items[0].label, '720p')
+        const dub = (await tracks('audio')).items.find((item) => item.label === 'Дубляж')
+        await tracks('audio', dub.key)
+      }
+      const list = (await tracks('quality')).items
+      const labels = ['1080p Ultra', '1080p', '720p', '480p', '360p']
+      if (mode === 'direct') labels.unshift('Авто')
+      assert.deepEqual(
+        list.map((i) => i.label),
+        labels,
+        mode,
+      )
+      assert.deepEqual(
+        list.filter((i) => i.selected).map((i) => i.label),
+        ['480p'],
+        mode,
+      )
+      await tracks('quality', list.find((i) => i.label === '1080p Ultra').key)
+      await wait(150)
+      assert.equal((await run('state')).tabs[0].title, '1080p Ultra', mode)
+      const checked = (await tracks('quality')).items.filter((i) => i.selected)
+      assert.deepEqual(
+        checked.map((i) => i.label),
+        ['1080p Ultra'],
+        mode,
+      )
+      console.log('Quality menu OK', mode)
+    }
   }
   await admin('reset')
   await post('control', { action: 'state' }, key, 401)

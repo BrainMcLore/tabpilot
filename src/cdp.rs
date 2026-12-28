@@ -97,12 +97,17 @@ impl Cdp {
     }
     fn eval(&mut self, session: &str, id: i64, action: &str, value: &Value) -> Result<Value> {
         let expr = format!(
-            "({})({}, {}, {})",
+            "({})({}, {}, {}, {})",
             include_str!("../web/media.js"),
             json!(action),
             value,
             if action == "tracks" {
                 include_str!("../web/tracks.js")
+            } else {
+                "null"
+            },
+            if action == "tracks" && value["kind"] == "quality" {
+                include_str!("../web/quality.js")
             } else {
                 "null"
             }
@@ -111,7 +116,7 @@ impl Cdp {
             session,
             "Runtime.evaluate",
             json!({"contextId":id,"expression":expr,
-            "returnByValue":true,"awaitPromise":true,"timeout":900,"userGesture":action!="state","silent":true}),
+            "returnByValue":true,"awaitPromise":true,"timeout":if action=="tracks" {2000} else {900},"userGesture":action!="state","silent":true}),
         )?;
         ensure!(res["result"]["value"].is_object(), "playerLoading");
         Ok(res["result"]["value"].clone())
@@ -135,6 +140,7 @@ impl Cdp {
         }
         let mut best = None;
         let mut main = None;
+        let mut shells = vec![];
         let mut top = -1.;
         let mut skip = false;
         for (s, id) in self.contexts.clone().into_iter().take(48) {
@@ -143,6 +149,9 @@ impl Cdp {
             };
             if state["main"] == true {
                 main = Some((s.clone(), id, state["full"] == true));
+            }
+            if state["shell"] == true {
+                shells.push((s.clone(), id));
             }
             if state["skip"] == true {
                 skip = true;
@@ -165,6 +174,9 @@ impl Cdp {
             let mut scopes = vec![];
             if let Some((s, id, _)) = &best {
                 scopes.push((s, *id));
+            } else if value["kind"] == "quality" && shells.len() == 1 {
+                let (s, id) = &shells[0];
+                scopes.push((s, *id));
             }
             if let Some((s, id, _)) = &main
                 && !scopes.iter().any(|(other, n)| *other == s && *n == *id)
@@ -179,6 +191,9 @@ impl Cdp {
                 }
                 if let Some(list) = found["items"].as_array() {
                     options.extend(list.iter().take(64).cloned());
+                    if value["kind"] == "quality" && !options.is_empty() {
+                        break;
+                    }
                 }
             }
             ensure!(value["key"].is_null(), "tracksChanged");

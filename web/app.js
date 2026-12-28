@@ -201,6 +201,7 @@ function remote() {
     lastState = d
     if (active !== d.active) {
       $('choices').close()
+      zoom(false)
       active = d.active
       $('screen').hidden = true
       $('tabs').hidden = true
@@ -390,7 +391,20 @@ function remote() {
     }
   }
   $('quality').onclick = () => choose('quality')
+  $('readQuality').onclick = () => choose('quality')
   $('audio').onclick = () => choose('audio')
+  function zoom(enabled) {
+    const viewport = $('viewport')
+    viewport.classList.toggle('zoomed', enabled)
+    $('zoom').setAttribute('aria-pressed', String(enabled))
+    const label = enabled ? 'zoomOut' : 'zoom'
+    $('zoomLabel').dataset.i18n = label
+    $('zoomLabel').textContent = tr(label)
+    icon($('zoom'), enabled ? 'shrink' : 'expand')
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2
+  }
+  $('zoom').onclick = () => zoom(!$('viewport').classList.contains('zoomed'))
   $('view').onclick = () => {
     if (!active) {
       toast(tr('openPreview'))
@@ -400,7 +414,10 @@ function remote() {
     $('preview').hidden = !open
     $('view').setAttribute('aria-expanded', String(open))
     if (open) capture()
-    else $('screen').hidden = true
+    else {
+      $('screen').hidden = true
+      zoom(false)
+    }
   }
   $('screen').onclick = (e) => {
     const b = $('screen').getBoundingClientRect()

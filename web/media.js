@@ -1,4 +1,4 @@
-async function media(action, value, tracks) {
+async function media(action, value, tracks, qualityMenu) {
   const roots = [document]
   // Open shadow roots are common on web-component based players.
   for (const root of roots) {
@@ -56,7 +56,15 @@ async function media(action, value, tracks) {
       result.score = score
     }
   }
-  if (action === 'tracks') return tracks(video, all, visible, value)
+  if (action === 'tracks') return tracks(video, all, visible, value, qualityMenu)
+  // Some embedded players mount their controls before creating the video.
+  if (
+    !video &&
+    !result.main &&
+    document.querySelector('[id^="oframe"], #cdnplayer, pjsdiv, [data-player], .video-player, #player')
+  ) {
+    result.shell = true
+  }
   if (action === 'exitFull') {
     if (document.fullscreenElement) await document.exitFullscreen()
     return {}

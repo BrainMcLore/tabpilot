@@ -172,7 +172,17 @@
         </button>
         <div id="preview" hidden>
           <p data-i18n="tap">Tap the preview to click on your PC</p>
-          <img id="screen" data-alt="screen" alt="Tab screenshot" hidden />
+          <div id="viewport">
+            <img id="screen" data-alt="screen" alt="Tab screenshot" draggable="false" hidden />
+          </div>
+          <div class="preview-tools">
+            <button id="zoom" aria-pressed="false">
+              <i data-icon="expand"></i><span id="zoomLabel" data-i18n="zoom">Zoom in</span>
+            </button>
+            <button id="readQuality" aria-haspopup="dialog">
+              <span data-i18n="quality">Quality</span><i data-icon="chevron-down"></i>
+            </button>
+          </div>
           <div class="navigation">
             <button data-cmd="back" data-aria-label="back" aria-label="Back">
               <i data-icon="arrow-left"></i>

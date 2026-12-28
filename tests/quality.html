@@ -1,0 +1,108 @@
+<!doctype html>
+<meta charset="UTF-8" />
+<title>Nested quality controls</title>
+<style>
+  pjsdiv {
+    display: block;
+  }
+  #player {
+    width: 600px;
+    min-height: 320px;
+  }
+  [hidden] {
+    display: none;
+  }
+  .row {
+    cursor: pointer;
+  }
+</style>
+<button id="unrelated">Settings</button>
+<select aria-label="Year">
+  <option>2025</option>
+  <option>2026</option>
+</select>
+<div id="player"></div>
+<script>
+  const mode = location.search.slice(1)
+  const root = document.querySelector('#player')
+  const box = mode === 'shadow' ? root.attachShadow({ mode: 'open' }) : root
+  const report = (text) => {
+    document.title = text
+    parent.postMessage(text, '*')
+  }
+  document.querySelector('#unrelated').onclick = () => report('wrong target')
+  if (mode !== 'shell') {
+    const v = document.createElement('video')
+    v.controls = true
+    box.append(v)
+  }
+  const gear = document.createElement('pjsdiv')
+  gear.title = 'Настройки'
+  gear.innerHTML = '<svg width="20" height="20"></svg>'
+  if (mode === 'hover') {
+    gear.removeAttribute('title')
+    gear.style.cssText = 'cursor:pointer;width:26px;height:26px'
+    const tip = document.createElement('pjsdiv')
+    box.append(tip)
+    gear.onmouseover = () => {
+      tip.textContent = 'Настройки'
+    }
+    gear.onmouseout = () => {
+      tip.textContent = ''
+    }
+  }
+  const menu = document.createElement('pjsdiv')
+  menu.hidden = true
+  box.append(gear, menu)
+  let dubbed = false
+  if (mode === 'dub') {
+    const dub = document.createElement('button')
+    dub.dataset.voice = 'dub'
+    dub.textContent = 'Дубляж'
+    dub.onclick = () => {
+      dubbed = true
+      box.querySelector('video').replaceWith(document.createElement('video'))
+      settings()
+    }
+    root.before(dub)
+  }
+  let current = '480p'
+  function choices() {
+    menu.replaceChildren()
+    const levels = ['1080p Ultra', '1080p', '720p', '480p', '360p']
+    if (mode === 'dub' && !dubbed) levels.splice(0, 2)
+    if (mode === 'direct') levels.unshift('Авто')
+    for (const level of levels) {
+      const option = document.createElement('pjsdiv')
+      if (dubbed) option.dataset.quality = level
+      option.innerHTML = '<span>' + level + '</span>'
+      option.className = 'row'
+      if (level === current && mode !== 'nested') option.setAttribute('aria-checked', 'true')
+      option.onclick = () => {
+        current = level
+        report(level)
+        menu.hidden = true
+        menu.replaceChildren()
+      }
+      menu.append(option)
+    }
+  }
+  function settings() {
+    menu.hidden = false
+    if (mode === 'direct') return choices()
+    menu.innerHTML =
+      '<pjsdiv class="row"><span>Качество</span><span>' +
+      current +
+      ' ›</span></pjsdiv><pjsdiv>Масштаб 100%</pjsdiv><pjsdiv>Субтитры Русский</pjsdiv><pjsdiv>Скорость Обычная</pjsdiv>'
+    menu.firstElementChild.addEventListener('click', () => setTimeout(choices, 75))
+    for (const other of Array.from(menu.children).slice(1)) other.onclick = () => report('wrong target')
+  }
+  gear.onclick = () => {
+    gear.onmouseout?.()
+    if (!menu.hidden) {
+      menu.hidden = true
+      menu.replaceChildren()
+    } else setTimeout(settings, 60)
+  }
+  if (mode === 'opened') settings()
+</script>

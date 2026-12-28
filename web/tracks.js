@@ -1,6 +1,6 @@
 // Runs in the player or its hosting page, only when the user requests a list
 // or picks an item. Never pass URLs, code or CSS selectors from the phone.
-async function tracks(video, all, visible, { kind, key }) {
+async function tracks(video, all, visible, { kind, key }, qualityMenu) {
   const audio = kind === 'audio'
   const context = String(performance.timeOrigin) + '/' + kind + '/'
   if (key && !key.startsWith(context)) return { items: [] }
@@ -35,8 +35,8 @@ async function tracks(video, all, visible, { kind, key }) {
   }
   function api() {
     if (!video) return
-    const player = window.player
-    if (typeof player?.api === 'function' && typeof window.Playerjs === 'function') {
+    for (const player of new Set([window.player, window.cdnplayer, window.playerjs])) {
+      if (typeof player?.api !== 'function') continue
       const owner = document.getElementById(player.api('id'))
       if (owner?.contains(video)) {
         const command = audio ? 'audiotrack' : 'quality'
@@ -145,7 +145,8 @@ async function tracks(video, all, visible, { kind, key }) {
           el.dataset.quality ||
           el.dataset.resolution,
       )
-      if (!audio && !/\d{3,4}|auto|авто|[248]k|hd|sd/i.test(text)) continue
+      if (!audio && (el.hasAttribute('aria-haspopup') || !/\d{3,4}|auto|авто|[248]k|hd|sd/i.test(text)))
+        continue
       add('button', i, text, chosen(el), () => el.click())
     }
     if (items.length) return
@@ -157,6 +158,7 @@ async function tracks(video, all, visible, { kind, key }) {
         'button,[role="option"],[role="radio"],[role="menuitemradio"],li',
       )
       for (const [i, el] of options.entries()) {
+        if (!audio && !qualityLabel.test(clean(el.textContent))) continue
         if (!el.matches(':disabled,[aria-disabled="true"]') && !el.querySelector('button'))
           add('menu', i, el.textContent, chosen(el), () => el.click())
       }
@@ -193,13 +195,26 @@ async function tracks(video, all, visible, { kind, key }) {
     )
     if (!open && (!key || !actions.has(key))) gear.click()
   }
-  try {
-    api()
-  } catch {
-    /* An optional integration may not be initialized. */
+  // Opening a submenu can create data-quality buttons that weren't there
+  // on the first scan. Resolve the choice through the same provider.
+  const custom = !audio && key?.startsWith(context + '["custom",')
+  if (!custom) {
+    try {
+      api()
+    } catch {
+      /* An optional integration may not be initialized. */
+    }
+    if (!items.length) controls()
+    if (!items.length) await settingsMenu()
   }
-  if (!items.length) controls()
-  if (!items.length) await settingsMenu()
+  if (!audio && qualityMenu && !video?.closest('.html5-video-player') && items.length < 2) {
+    const menu = await qualityMenu(video, all, chosen, clean, !!key)
+    if (menu.length > items.length) {
+      items.length = 0
+      actions.clear()
+      for (const [index, row] of menu.entries()) add('custom', index, row.label, row.selected, row.activate)
+    }
+  }
   if (!key) return { items }
   if (!actions.has(key)) return { items: [] }
   try {

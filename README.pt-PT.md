@@ -24,6 +24,8 @@ Para mudar de idioma, toque no globo no topo da página. O idioma inicial é o i
 - **Ignorar anúncio** fica realçado quando o site disponibiliza o botão. O TabPilot só clica quando o utilizador pede.
 - Em **Pré-visualizar separador**, toque na imagem para clicar na página, desloque a página ou escreva no campo selecionado. Use o botão dos separadores para mudar de separador ou fechá-lo.
 
+Depois de mudar de faixa de áudio, toque novamente em **Qualidade**. O TabPilot pode abrir as definições do leitor e consultar o submenu de qualidade. Se a lista estiver incompleta, abra **Pré-visualizar separador**, toque em **Ampliar** e depois na roda dentada do leitor. Toque em **Qualidade** por baixo da imagem para repetir a pesquisa ou escolha a resolução na própria imagem.
+
 <br clear="right">
 
 ## Atualizações automáticas

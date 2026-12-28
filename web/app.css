@@ -624,6 +624,24 @@ dialog::backdrop {
   font-size: 14px;
   margin-bottom: 12px;
 }
+#viewport {
+  overflow: auto;
+  max-height: 55svh;
+  border-radius: 8px;
+}
+#viewport.zoomed #screen {
+  width: 300%;
+  max-width: none;
+}
+.preview-tools {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.preview-tools button {
+  padding: 8px;
+}
 #screen {
   width: 100%;
   display: block;

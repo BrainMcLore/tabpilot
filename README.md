@@ -24,6 +24,8 @@ Use the globe in the header to change languages. English is the default. Each de
 - **Skip ad** lights up when TabPilot finds an available skip button. It only clicks on request. The site controls when ads can be skipped.
 - Open **Tab preview** to click on the page, scroll or type into a selected field. Use the tabs button to switch or close tabs.
 
+After switching audio tracks, tap **Quality** again. TabPilot can open the player’s settings and read a nested quality menu. If the list is incomplete, open **Tab preview**, tap **Zoom in** and then the player’s gear icon. Tap **Quality** below the image to scan again, or pick a resolution directly on the image.
+
 <br clear="right">
 
 ## Automatic updates
