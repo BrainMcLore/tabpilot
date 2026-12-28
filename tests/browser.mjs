@@ -37,6 +37,7 @@ const env = {
   TABPILOT_PORT: '18787',
   TABPILOT_IP: '127.0.0.1',
   TABPILOT_NO_OPEN: '1',
+  TABPILOT_NO_UPDATE: '1',
   TABPILOT_HEADLESS: '1',
   TABPILOT_DATA: mkdtempSync(resolve('target/test-')),
 }

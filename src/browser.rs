@@ -154,8 +154,8 @@ fn launch(path: &Path, dir: &Path) -> Result<Cdp> {
 }
 
 impl Browser {
-    pub fn new() -> Result<Self> {
-        let dir = env::var_os("TABPILOT_DATA")
+    pub fn data_dir() -> PathBuf {
+        env::var_os("TABPILOT_DATA")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
                 PathBuf::from(
@@ -164,7 +164,10 @@ impl Browser {
                         .unwrap_or_default(),
                 )
                 .join("TabPilot")
-            });
+            })
+    }
+    pub fn new() -> Result<Self> {
+        let dir = Self::data_dir();
         fs::create_dir_all(&dir)?;
         let installed: Vec<_> = ["Brave", "Chrome"]
             .into_iter()

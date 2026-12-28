@@ -89,7 +89,13 @@
     "noPlayer": "No player found. Tap the video in the tab preview.",
     "noSeek": "You can’t seek in this stream",
     "noFull": "Full screen is blocked. Try the player’s own button.",
-    "rejected": "The player refused the command. Try the tab preview."
+    "rejected": "The player refused the command. Try the tab preview.",
+    "updateReady": "TabPilot {version} is ready. Restart now or use it next time you open the app.",
+    "restart": "Restart",
+    "restartPrompt": "Restart TabPilot? The viewing window will close and you’ll need to pair your phone again.",
+    "restarting": "Restarting TabPilot. Pair your phone in the new tab.",
+    "updateFailed": "Couldn’t update TabPilot. You can keep watching.",
+    "retry": "Retry"
   },
   "uk": {
     "language": "Мова",
@@ -181,7 +187,13 @@
     "noPlayer": "Програвач не знайдено. Торкніться відео на знімку вкладки.",
     "noSeek": "У цьому потоці немає перемотування",
     "noFull": "Сайт блокує повний екран. Спробуйте кнопку програвача.",
-    "rejected": "Програвач відхилив команду. Спробуйте натиснути на знімок вкладки."
+    "rejected": "Програвач відхилив команду. Спробуйте натиснути на знімок вкладки.",
+    "updateReady": "TabPilot {version} готовий. Перезапустіть зараз або скористайтеся новою версією під час наступного запуску.",
+    "restart": "Перезапустити",
+    "restartPrompt": "Перезапустити TabPilot? Вікно перегляду закриється. Телефон потрібно буде підключити знову.",
+    "restarting": "TabPilot перезапускається. Підключіть телефон у новій вкладці.",
+    "updateFailed": "Не вдалося оновити TabPilot. Можете продовжувати перегляд.",
+    "retry": "Повторити"
   },
   "pt-PT": {
     "language": "Idioma",
@@ -273,7 +285,13 @@
     "noPlayer": "Leitor não encontrado. Toque no vídeo na imagem do separador.",
     "noSeek": "Não é possível avançar ou recuar nesta transmissão",
     "noFull": "O site bloqueia o ecrã inteiro. Experimente o botão do leitor.",
-    "rejected": "O leitor recusou o comando. Tente usar a imagem do separador."
+    "rejected": "O leitor recusou o comando. Tente usar a imagem do separador.",
+    "updateReady": "O TabPilot {version} está pronto. Reinicie agora ou use a nova versão da próxima vez que abrir a aplicação.",
+    "restart": "Reiniciar",
+    "restartPrompt": "Reiniciar o TabPilot? A janela de reprodução será fechada e terá de voltar a ligar o telemóvel.",
+    "restarting": "O TabPilot está a reiniciar. Ligue o telemóvel no novo separador.",
+    "updateFailed": "Não foi possível atualizar o TabPilot. Pode continuar a ver o vídeo.",
+    "retry": "Tentar novamente"
   },
   "ru": {
     "language": "Язык",
@@ -365,6 +383,12 @@
     "noPlayer": "Плеер не найден. Нажмите на видео на снимке вкладки.",
     "noSeek": "У этого потока нет перемотки",
     "noFull": "Сайт запретил полный экран. Попробуйте кнопку самого плеера",
-    "rejected": "Плеер отклонил команду. Попробуйте нажать на снимок вкладки"
+    "rejected": "Плеер отклонил команду. Попробуйте нажать на снимок вкладки",
+    "updateReady": "TabPilot {version} готов. Перезапустите сейчас или дождитесь следующего запуска.",
+    "restart": "Перезапустить",
+    "restartPrompt": "Перезапустить TabPilot? Окно просмотра закроется, и телефон нужно будет подключить заново.",
+    "restarting": "TabPilot перезапускается. Подключите телефон в новой вкладке.",
+    "updateFailed": "Не удалось обновить TabPilot. Можно продолжать просмотр.",
+    "retry": "Повторить"
   }
 }

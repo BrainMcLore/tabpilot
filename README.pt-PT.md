@@ -24,6 +24,12 @@ Para mudar de idioma, toque no globo no topo da página. O idioma inicial é o i
 
 <br clear="right">
 
+## Atualizações automáticas
+
+Se tiver a versão 1.0.0, transfira o novo EXE uma vez e substitua o anterior com o TabPilot fechado. A partir da versão 1.1.0, a aplicação consulta o GitHub ao iniciar e a cada seis horas. Transfere a nova versão estável, compara o SHA‑256 com o valor do GitHub e com `SHA256SUMS.txt` e substitui o EXE. É necessária permissão de escrita na pasta. A versão anterior fica na mesma pasta com o sufixo `.tabpilot-previous`.
+
+Pode terminar de ver o vídeo. Clique em **Reiniciar** no PC ou abra a aplicação mais tarde. A janela de reprodução fecha-se ao reiniciar e terá de voltar a ligar o telemóvel. Para desativar as verificações, feche o TabPilot e adicione a linha `updates=off` a `%LOCALAPPDATA%\TabPilot\settings.txt`. Crie o ficheiro se necessário.
+
 ## Acesso e rede
 
 Qualquer pessoa com o código ou a ligação do código QR pode ver e controlar os separadores do perfil separado do TabPilot. Utilize uma rede doméstica de confiança. O HTTP local transmite texto e imagens sem encriptação. Evite introduzir palavras-passe pelo comando e não exponha a porta 8787 à Internet.

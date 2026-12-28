@@ -64,7 +64,19 @@ const message = (e) => (e instanceof TypeError || e.name === 'TimeoutError' ? tr
 function desktop() {
   let prev,
     stopped = false,
+    restarting = false,
     seq = 0
+  function showUpdate(d) {
+    $('version').textContent = d.version
+    const ready = d.update.state === 'ready'
+    const failed = d.update.state === 'failed'
+    $('updateBar').hidden = !ready && !failed
+    $('restart').hidden = !ready
+    $('retry').hidden = !failed
+    $('updateText').textContent = ready
+      ? tr('updateReady').replace('{version}', d.update.version)
+      : tr('updateFailed')
+  }
   async function update(action = 'status', browser) {
     if (stopped) return
     const id = ++seq
@@ -73,6 +85,7 @@ function desktop() {
       if (id !== seq || stopped) return
       $('desktop').hidden = false
       $('notice').hidden = true
+      showUpdate(d)
       document.body.classList.toggle('ready', d.online)
       $('connection').lastElementChild.textContent = d.online ? tr('online') : tr('waiting')
       $('browser').value = d.prefs.selected
@@ -110,12 +123,17 @@ function desktop() {
   $('reset').onclick = () => {
     if (confirm(tr('resetPrompt'))) update('reset')
   }
-  $('stop').onclick = async () => {
-    if (!confirm(tr('stopPrompt'))) return
+  $('retry').onclick = () => update('checkUpdate')
+  $('restart').onclick = () => finish(true)
+  $('stop').onclick = () => finish(false)
+  async function finish(restart) {
+    if (stopped || !confirm(restart ? tr('restartPrompt') : tr('stopPrompt'))) return
+    restarting = restart
     stopped = true
     try {
-      await post('admin', { action: 'stop' })
-      $('notice').textContent = tr('stopped')
+      await post('admin', { action: restart ? 'restart' : 'stop' })
+      $('notice').textContent = restart ? tr('restarting') : tr('stopped')
+      $('updateBar').hidden = true
       $('notice').hidden = false
       $('desktop').hidden = true
       document.querySelector('footer').hidden = true
@@ -126,7 +144,7 @@ function desktop() {
     }
   }
   document.addEventListener('localechange', () => {
-    if (stopped) $('notice').textContent = tr('stopped')
+    if (stopped) $('notice').textContent = restarting ? tr('restarting') : tr('stopped')
     else update()
   })
   update()

@@ -17,6 +17,7 @@
             d="M1 3h5v26H1zm9 0h5v26h-5zm9 2c0-2 2-3 4-2l17 11c1.6 1 1.6 3 0 4L23 29c-2 1-4 0-4-2z"
           /></svg
         >TabPilot
+        <small id="version"></small>
       </div>
       <label class="locale">
         <i data-icon="globe"></i>
@@ -30,6 +31,11 @@
       </label>
       <button id="stop" class="quiet"><i data-icon="power"></i><span data-i18n="stop">Stop</span></button>
     </header>
+    <aside id="updateBar" hidden>
+      <span id="updateText" role="status"></span>
+      <button id="restart" class="primary" data-i18n="restart" hidden>Restart</button>
+      <button id="retry" class="quiet" data-i18n="retry" hidden>Retry</button>
+    </aside>
     <main id="desktop" hidden>
       <section class="intro">
         <div id="connection">

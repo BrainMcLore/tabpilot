@@ -806,3 +806,32 @@ output {
     font-size: 16px;
   }
 }
+#version {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+#updateBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+#updateBar button {
+  flex-shrink: 0;
+}
+@media (max-width: 520px) {
+  #version {
+    display: none;
+  }
+  #updateBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

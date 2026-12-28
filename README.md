@@ -24,6 +24,12 @@ Use the globe in the header to change languages. English is the default. Each de
 
 <br clear="right">
 
+## Automatic updates
+
+If you have 1.0.0, download the new EXE once and replace the old one with TabPilot closed. From 1.1.0, TabPilot checks GitHub Releases at startup and every six hours. It downloads newer stable builds, checks the SHA-256 against both GitHub’s asset digest and `SHA256SUMS.txt`, and replaces the EXE in the same folder. Keep the app in a writable folder. The previous copy stays beside it with a `.tabpilot-previous` suffix.
+
+You can finish watching before restarting. Choose **Restart** on the PC or open TabPilot again later. Restarting closes the viewing window and requires pairing again. To disable checks, close TabPilot and add `updates=off` to `%LOCALAPPDATA%\TabPilot\settings.txt` (create the file if needed).
+
 ## Before you share a code
 
 Anyone with the code or QR link can view and control tabs in the separate TabPilot browser profile. Use a trusted home network. Local HTTP traffic is unencrypted, including keystrokes and previews. Avoid entering passwords through the remote. Keep port 8787 off the public internet.

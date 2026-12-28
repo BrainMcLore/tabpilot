@@ -1,5 +1,6 @@
 mod browser;
 mod cdp;
+mod update;
 
 use anyhow::{Context, Result};
 use axum::{
@@ -82,6 +83,7 @@ struct App {
     base: String,
     browser: Arc<Mutex<Browser>>,
     stop: Arc<Notify>,
+    updates: update::Updater,
 }
 type Reply = Result<Json<Value>, StatusCode>;
 fn auth(h: &HeaderMap, secret: &str) -> bool {
@@ -96,6 +98,17 @@ struct Admin {
 async fn admin(State(app): State<App>, h: HeaderMap, Json(req): Json<Admin>) -> Reply {
     if !auth(&h, &app.admin) {
         return Err(StatusCode::UNAUTHORIZED);
+    }
+    if req.action == "checkUpdate" {
+        app.updates.check_now();
+    }
+    if req.action == "restart" {
+        app.updates.restart().map_err(|e| {
+            eprintln!("Restart failed: {e}");
+            StatusCode::CONFLICT
+        })?;
+        app.stop.notify_one();
+        return Ok(Json(json!({})));
     }
     if req.action == "stop" {
         app.stop.notify_one();
@@ -117,7 +130,8 @@ async fn admin(State(app): State<App>, h: HeaderMap, Json(req): Json<Admin>) -> 
     let p = app.pair.lock().unwrap();
     Ok(Json(
         json!({"base":app.base,"pin":p.pin,"qr":p.qr,"key":p.secret,
-        "online":p.seen.is_some_and(|t|t.elapsed().as_secs()<10),"prefs":prefs}),
+        "online":p.seen.is_some_and(|t|t.elapsed().as_secs()<10),"prefs":prefs,
+        "version":update::CURRENT,"update":app.updates.status()}),
     ))
 }
 #[derive(Deserialize)]
@@ -359,6 +373,7 @@ fn lan() -> Option<Ipv4Addr> {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    update::wait_for_old()?;
     let ip = match env::var("TABPILOT_IP") {
         Ok(s) => s.parse::<Ipv4Addr>()?,
         Err(_) => {
@@ -382,6 +397,11 @@ async fn main() -> Result<()> {
         }
         Err(e) => return Err(e).context("Could not bind the TabPilot port"),
     };
+    let remote = if pc != phone {
+        Some(TcpListener::bind(phone).await?)
+    } else {
+        None
+    };
     let base = format!("http://{phone}");
     let app = App {
         admin: token(),
@@ -389,9 +409,9 @@ async fn main() -> Result<()> {
         base,
         browser: Arc::new(Mutex::new(Browser::new()?)),
         stop: Arc::new(Notify::new()),
+        updates: update::Updater::start(&Browser::data_dir()),
     };
-    if pc != phone {
-        let listener = TcpListener::bind(phone).await?;
+    if let Some(listener) = remote {
         let router = routes(app.clone(), phone);
         tokio::spawn(async move {
             if let Err(e) = axum::serve(
@@ -417,6 +437,7 @@ async fn main() -> Result<()> {
             tokio::select! { _=notify.notified()=>(),_=tokio::signal::ctrl_c()=>() }
         })
         .await?;
+    app.updates.stop();
     app.browser.lock().unwrap().close();
     Ok(())
 }
